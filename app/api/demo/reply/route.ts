@@ -10,12 +10,12 @@ export async function POST(request: Request) {
       ? (body as { message: string }).message.trim().slice(0, 500)
       : "";
   if (!ctx || !message) {
-    return NextResponse.json({ error: "Niche and message are required" }, { status: 400, headers: corsHeaders });
+    return NextResponse.json({ error: "Niche and message are required" }, { status: 400, headers: corsHeaders(request.headers.get("origin")) });
   }
   const booked = Boolean(body && typeof body === "object" && (body as { booked?: unknown }).booked);
-  return NextResponse.json(replyToProspect(ctx, message, booked), { headers: corsHeaders });
+  return NextResponse.json(replyToProspect(ctx, message, booked), { headers: corsHeaders(request.headers.get("origin")) });
 }
 
-export async function OPTIONS() {
-  return new NextResponse(null, { status: 204, headers: corsHeaders });
+export async function OPTIONS(request: Request) {
+  return new NextResponse(null, { status: 204, headers: corsHeaders(request.headers.get("origin")) });
 }

@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   const record = body && typeof body === "object" ? (body as Record<string, unknown>) : {};
   const nicheId = typeof record.nicheId === "string" ? record.nicheId : "";
   if (!isNicheId(nicheId)) {
-    return NextResponse.json({ error: "Unknown niche" }, { status: 400, headers: corsHeaders });
+    return NextResponse.json({ error: "Unknown niche" }, { status: 400, headers: corsHeaders(request.headers.get("origin")) });
   }
   const niche = getNiche(nicheId);
   const business =
@@ -20,9 +20,9 @@ export async function POST(request: Request) {
       ? record.cityLine
       : `${niche.city}, ${niche.state}`;
   const { city, state } = splitCity(cityLine, niche.state);
-  return NextResponse.json(buildAeoReport({ nicheId, business, city, state }), { headers: corsHeaders });
+  return NextResponse.json(buildAeoReport({ nicheId, business, city, state }), { headers: corsHeaders(request.headers.get("origin")) });
 }
 
-export async function OPTIONS() {
-  return new NextResponse(null, { status: 204, headers: corsHeaders });
+export async function OPTIONS(request: Request) {
+  return new NextResponse(null, { status: 204, headers: corsHeaders(request.headers.get("origin")) });
 }
