@@ -1,8 +1,18 @@
-export const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+function allowedOrigins() {
+  return (process.env.NICHEFORGE_ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+}
+
+export function corsHeaders(origin?: string | null): HeadersInit {
+  const allowed = origin ? allowedOrigins().includes(origin) : false;
+  return {
+    ...(allowed && origin ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" } : {}),
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
+}
 
 export function cleanLabel(value: unknown, fallback: string, max = 80) {
   if (typeof value !== "string") return fallback;

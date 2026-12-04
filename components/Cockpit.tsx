@@ -57,6 +57,7 @@ export function Cockpit() {
             <div className="mr-2">
               <p className="text-[10px] uppercase tracking-[0.28em] text-gold">Studio</p>
               <p className="font-serif text-2xl leading-none">NicheForge</p>
+              <p className="mt-1 text-[10px] text-dim">Demo mode · zero keys</p>
             </div>
             <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto">
               {NICHES.map((niche) => {
